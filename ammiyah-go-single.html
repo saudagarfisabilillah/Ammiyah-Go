@@ -1,0 +1,1837 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>‘Ammiyah Go! – Kamus Pocket Arab ‘Ammiyah Mesir – Indonesia</title>
+  <meta name="description" content="Sudah belajar Bahasa Arab bertahun-tahun tapi masih bingung saat tiba di Kairo? Kuasai ‘Ammiyah Mesir praktis lewat HP dengan Kamus Pocket ‘Ammiyah Go!" />
+  <link rel="icon" type="image/svg+xml" href="./public/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & BASE STYLES
+       ========================================================================== */
+    :root {
+      --bg-cream: #FAF7F2;
+      --bg-card: #FFFFFF;
+      --bg-sand-soft: #F3EDE2;
+      --navy: #132238;
+      --navy-light: #1E3454;
+      --gold: #D9822B;
+      --gold-hover: #C26F1D;
+      --gold-soft: #FDF1E3;
+      --text-main: #1A2433;
+      --text-muted: #526071;
+      --border-soft: #E6DFD3;
+      --success: #15803D;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 4px 14px rgba(19, 34, 56, 0.06);
+      --shadow-md: 0 12px 32px rgba(19, 34, 56, 0.10);
+      --shadow-gold: 0 14px 34px rgba(217, 130, 43, 0.22);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 76px; /* Space for mobile sticky CTA */
+    }
+
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--navy);
+      line-height: 1.22;
+    }
+
+    .arabic {
+      font-family: 'Noto Naskh Arabic', 'Amiri', 'Traditional Arabic', serif;
+      direction: rtl;
+      unicode-bidi: isolate;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .section {
+      padding: 64px 0;
+    }
+
+    @media (min-width: 768px) {
+      .section { padding: 84px 0; }
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 40px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-hover);
+      background: var(--gold-soft);
+      border: 1px solid rgba(217, 130, 43, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3.4vw, 2.35rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 14px 24px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:active { transform: translateY(1px); }
+
+    .btn-primary {
+      background-color: var(--gold);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-gold);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--gold-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: #FFFFFF;
+      color: var(--navy);
+      border: 1.5px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--navy);
+      background-color: var(--bg-sand-soft);
+    }
+
+    .btn-navy {
+      background-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .btn-navy:hover {
+      background-color: var(--navy-light);
+    }
+
+    /* ==========================================================================
+       2. NAVBAR
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .brand-name span { color: var(--gold); }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: none;
+      gap: 24px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover { color: var(--navy); }
+
+    @media (min-width: 820px) {
+      .nav-links { display: flex; }
+    }
+
+    .nav-cta {
+      padding: 10px 18px;
+      font-size: 0.86rem;
+    }
+
+    /* ==========================================================================
+       3. HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding: 36px 0 56px;
+      background:
+        radial-gradient(circle at 85% 15%, rgba(217, 130, 43, 0.12), transparent 45%),
+        radial-gradient(circle at 10% 85%, rgba(19, 34, 56, 0.06), transparent 45%),
+        var(--bg-cream);
+    }
+
+    @media (min-width: 900px) {
+      .hero { padding: 56px 0 76px; }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 44px;
+      }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--navy);
+      color: #FAF7F2;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--gold);
+    }
+
+    .hero-title {
+      font-size: clamp(1.85rem, 4.1vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .hero-title .highlight {
+      color: var(--gold);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    @media (min-width: 520px) {
+      .hero-actions {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .trust-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trust-item svg {
+      width: 16px;
+      height: 16px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .hero-visual {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hero-visual img {
+      border-radius: 14px;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .hero-visual-caption {
+      margin-top: 12px;
+      background: var(--navy);
+      color: #FAF7F2;
+      border-radius: 12px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.82rem;
+    }
+
+    .hero-visual-caption strong {
+      color: #F6C58E;
+      display: block;
+    }
+
+    /* ==========================================================================
+       4. INTERACTIVE SAMPLE PREVIEW (FUSHA VS ‘AMMIYAH)
+       ========================================================================== */
+    .sample-section {
+      background-color: #FFFFFF;
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .filter-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1.5px solid var(--border-soft);
+      background: var(--bg-cream);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .sample-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 720px) {
+      .sample-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .sample-card {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .sample-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sample-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .sample-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold-hover);
+      margin-bottom: 4px;
+    }
+
+    .sample-indo {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--navy);
+    }
+
+    .sample-arabic {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.3;
+      text-align: right;
+    }
+
+    .sample-meta {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      font-size: 0.86rem;
+    }
+
+    .sample-latin {
+      font-weight: 700;
+      color: var(--gold-hover);
+    }
+
+    .sample-note {
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    /* ==========================================================================
+       5. 7-CHAPTER CURRICULUM BLUEPRINT
+       ========================================================================== */
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .chapters-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 960px) {
+      .chapters-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .chapter-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .chapter-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #F6C58E;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .chapter-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .chapter-card p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       6. PRICING + FREEBIE + ORDER BUMP & UPSELL
+       ========================================================================== */
+    .pricing-section {
+      background-color: var(--bg-sand-soft);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    /* Lead Magnet Freebie Banner */
+    .freebie-card {
+      background: #FFFFFF;
+      border: 1.5px dashed var(--gold);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      margin-bottom: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: flex-start;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 768px) {
+      .freebie-card {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .freebie-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: #DCFCE7;
+      color: var(--success);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .freebie-price {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .freebie-price .strike {
+      text-decoration: line-through;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .freebie-price .free {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--success);
+    }
+
+    /* 3-Tier Pricing Grid */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 900px) {
+      .pricing-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .price-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .price-card.featured {
+      border: 2.5px solid var(--gold);
+      box-shadow: var(--shadow-gold);
+    }
+
+    @media (min-width: 900px) {
+      .price-card.featured {
+        transform: translateY(-8px);
+      }
+    }
+
+    .price-card.ultimate {
+      background: var(--navy);
+      color: #FAF7F2;
+      border-color: var(--navy);
+    }
+
+    .price-card.ultimate h3,
+    .price-card.ultimate .price-now {
+      color: #FFFFFF;
+    }
+
+    .price-card.ultimate .price-desc,
+    .price-card.ultimate .feature-list li {
+      color: #D5DFEC;
+    }
+
+    .popular-badge {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: #FFFFFF;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 5px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(217, 130, 43, 0.35);
+    }
+
+    .tier-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .price-card h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .price-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .price-box {
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .price-card.ultimate .price-box {
+      border-bottom-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .price-strike {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      display: block;
+    }
+
+    .price-card.ultimate .price-strike {
+      color: #9FB1C8;
+    }
+
+    .price-now {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 2.15rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+      font-size: 0.9rem;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      color: var(--text-main);
+    }
+
+    .feature-list svg {
+      width: 17px;
+      height: 17px;
+      color: var(--gold);
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    /* Order Bump & Upsell Highlight Box */
+    .bump-upsell-box {
+      margin-top: 32px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-left: 5px solid var(--gold);
+      border-radius: var(--radius-md);
+      padding: 22px 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 768px) {
+      .bump-upsell-box {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+    }
+
+    .bump-upsell-item h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bump-upsell-item p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       7. FAQ ACCORDION
+       ========================================================================== */
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 18px 20px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .faq-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--gold);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 20px 18px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      border-top: 1px solid #F3EDE2;
+      padding-top: 14px;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    /* ==========================================================================
+       8. CHECKOUT MODAL
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(19, 34, 56, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 480px;
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      box-shadow: 0 24px 60px rgba(19, 34, 56, 0.28);
+      position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-cream);
+      color: var(--navy);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-summary {
+      background: var(--bg-cream);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin: 16px 0;
+    }
+
+    .bump-check {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      background: var(--gold-soft);
+      border: 1.5px dashed var(--gold);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+
+    .bump-check input {
+      margin-top: 3px;
+      accent-color: var(--gold);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-soft);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-top: 1px solid var(--border-soft);
+      margin-bottom: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 1.08rem;
+    }
+
+    .order-confirm-box {
+      background: #F0FDF4;
+      border: 1px solid #BBF7D0;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #166534;
+    }
+
+    /* ==========================================================================
+       9. LIVE ORDER NOTIFICATION TOAST (SOCIAL PROOF)
+       ========================================================================== */
+    .social-toast {
+      position: fixed;
+      left: 16px;
+      bottom: 84px;
+      z-index: 50;
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--gold);
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+      padding: 12px 36px 12px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 320px;
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    @media (min-width: 768px) {
+      .social-toast {
+        bottom: 22px;
+        left: 22px;
+      }
+    }
+
+    .social-toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .toast-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #F6C58E;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .toast-text {
+      font-size: 0.8rem;
+      line-height: 1.35;
+      color: var(--text-main);
+    }
+
+    .toast-text strong { color: var(--navy); }
+    .toast-time {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .toast-close {
+      position: absolute;
+      top: 6px;
+      right: 8px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 2px 5px;
+    }
+
+    /* ==========================================================================
+       10. MOBILE STICKY BOTTOM CTA & FOOTER
+       ========================================================================== */
+    .mobile-sticky-cta {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border-soft);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 -6px 20px rgba(19, 34, 56, 0.08);
+    }
+
+    @media (min-width: 768px) {
+      .mobile-sticky-cta { display: none; }
+    }
+
+    .footer {
+      background: var(--navy);
+      color: #C7D3E3;
+      padding: 36px 0;
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    @media (min-width: 700px) {
+      .footer-inner {
+        flex-direction: row;
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .social-toast, .btn, .sample-card { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#beranda" class="brand">
+        <img src="./public/logo.svg" alt="Logo ‘Ammiyah Go!" class="brand-logo" />
+        <div>
+          <span class="brand-name">‘Ammiyah <span>Go!</span></span>
+          <span class="brand-sub">Kamus Pocket Arab ‘Ammiyah Mesir</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi">
+        <a href="#sampel">Sampel Kosakata</a>
+        <a href="#kurikulum">7 Bab Materi</a>
+        <a href="#harga">Paket & Harga</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a href="#harga" class="btn btn-primary nav-cta">Ambil Paket</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="beranda" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">
+          <span class="dot"></span>
+          <span>Edisi Praktis Bahasa Harian Kairo • Transliterasi + Audio</span>
+        </div>
+
+        <h1 class="hero-title">
+          Sudah Belajar Bahasa Arab Bertahun-Tahun, Tapi Masih Bingung Saat Tiba di Kairo?
+          <span class="highlight">Kuasai ‘Ammiyah Mesir Praktis Lewat HP.</span>
+        </h1>
+
+        <p class="hero-sub">
+          Kamus pocket berbasis situasi nyata: taksi, pasar, kampus, sakan, kuliner—lengkap dengan cara baca logat Mesir agar kamu langsung nyambung dengan warga lokal.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#harga" class="btn btn-primary">Ambil Katalog &amp; Paket Sekarang</a>
+          <a href="#sampel" class="btn btn-secondary">Coba Sampel Kosakata</a>
+        </div>
+
+        <div class="trust-strip">
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Disusun Tim Magister Pendidikan Bahasa Arab
+          </span>
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Format Mobile-First
+          </span>
+          <span class="trust-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Akses Instan
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="./public/images/product-hero.jpg" alt="Mockup Kamus Pocket ‘Ammiyah Go! Arab Mesir – Indonesia" />
+        <div class="hero-visual-caption">
+          <div>
+            <strong>E-Book Interaktif + Audio Native + Cheat Sheet</strong>
+            <span>Siap dibuka lewat smartphone kapan saja di Kairo</span>
+          </div>
+          <span>7 Bab</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE SAMPLE PREVIEW -->
+  <section id="sampel" class="section sample-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Coba Sampel Kosakata</span>
+        <h2 class="section-title">Dari Bahasa Buku (Fusha) ke Bahasa Jalanan Kairo (‘Ammiyah)</h2>
+        <p class="section-subtitle">Pilih kategori situasi di bawah ini untuk melihat bagaimana ungkapan sehari-hari diucapkan oleh orang Mesir.</p>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Filter kategori kosakata">
+        <button type="button" class="filter-btn active" data-filter="all">Semua</button>
+        <button type="button" class="filter-btn" data-filter="sapaan">Sapaan &amp; Jalan</button>
+        <button type="button" class="filter-btn" data-filter="belanja">Belanja &amp; Kuliner</button>
+      </div>
+
+      <div class="sample-grid" id="sampleGrid">
+        <!-- Populated by vanilla JavaScript -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 7-CHAPTER CURRICULUM / BLUEPRINT -->
+  <section id="kurikulum" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Blueprint 7 Bab Praktis</span>
+        <h2 class="section-title">Kurikulum Terstruktur Sesuai Alur Perjalananmu di Mesir</h2>
+        <p class="section-subtitle">Tidak perlu pusing menghafal kaidah nahwu-sharaf yang rumit. Langsung kuasai situasi yang paling sering kamu temui.</p>
+      </div>
+
+      <div class="chapters-grid">
+        <article class="chapter-card">
+          <div class="chapter-num">01</div>
+          <div>
+            <h3>Aturan Main Pelafalan Mesir (Cheat Sheet 5 Menit)</h3>
+            <p>Kenali perubahan huruf khas logat Mesir (seperti ج dibaca <em>g</em>, ق dibaca hamzah, ث dibaca <em>s/t</em>) agar telinga langsung akrab.</p>
+          </div>
+        </article>
+
+        <article class="chapter-card">
+          <div class="chapter-num">02</div>
+          <div>
+            <h3>Sapaan, Perkenalan &amp; Basa-Basi Kairo</h3>
+            <p>Ungkapan ramah untuk menyapa, merespons pujian, hingga membuka obrolan hangat dengan warga lokal maupun rekan kampus.</p>
+          </div>
+        </article>
+
+        <article class="chapter-card">
+          <div class="chapter-num">03</div>
+          <div>
+            <h3>Transportasi &amp; Navigasi Jalan</h3>
+            <p>Naik taksi, Uber/InDrive, metro Kairo, microbus, menanyakan arah, hingga meminta berhenti di titik tujuan.</p>
+          </div>
+        </article>
+
+        <article class="chapter-card">
+          <div class="chapter-num">04</div>
+          <div>
+            <h3>Kuliner, Kafe (Ahwa) &amp; Belanja di Pasar</h3>
+            <p>Tanya harga, menawar sopan di Khan el-Khalili, memesan makanan khas seperti Koshary &amp; Ta’miyah, hingga pesan minuman di ahwa.</p>
+          </div>
+        </article>
+
+        <article class="chapter-card">
+          <div class="chapter-num">05</div>
+          <div>
+            <h3>Kampus, Asrama (Sakan) &amp; Administrasi</h3>
+            <p>Frasa penting untuk mahasiswa Al-Azhar/Kairo: urus sewa sakan, berdiskusi dengan bawwab, fotokopi diktat, dan urusan administrasi.</p>
+          </div>
+        </article>
+
+        <article class="chapter-card">
+          <div class="chapter-num">06</div>
+          <div>
+            <h3>Kondisi Darurat, Kesehatan &amp; Apotek</h3>
+            <p>Menjelaskan keluhan sakit di apotek (<em>saydaliyah</em>), kehilangan barang, hingga meminta bantuan darurat secara cepat.</p>
+          </div>
+        </article>
+
+        <article class="chapter-card">
+          <div class="chapter-num">07</div>
+          <div>
+            <h3>Kamus Mini Tematik (300+ Kosakata &amp; Frasa Harian)</h3>
+            <p>Daftar kata kerja, angka, waktu, warna, dan kata sifat yang paling sering keluar dalam percakapan harian di Mesir.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING + LEAD MAGNET + ORDER BUMP -->
+  <section id="harga" class="section pricing-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Pilih Paket Belajar</span>
+        <h2 class="section-title">Investasi Sekali untuk Bekal Komunikasi Selama di Mesir</h2>
+        <p class="section-subtitle">Pilih paket yang paling sesuai dengan kebutuhanmu—mulai dari katalog gratis hingga paket All-in-One.</p>
+      </div>
+
+      <!-- FREEBIE LEAD MAGNET -->
+      <div class="freebie-card">
+        <div>
+          <span class="freebie-tag">Lead Magnet • Gratis</span>
+          <h3>50 Kosakata Darurat Hari Pertama di Kairo</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">
+            Cocok untuk kamu yang ingin mencoba materi ‘Ammiyah Go! sebelum mengambil paket lengkap.
+          </p>
+          <div class="freebie-price">
+            <span class="strike">Rp 39.000</span>
+            <span class="free">GRATIS (Rp 0)</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-secondary order-trigger" data-tier="freebie">
+          Klaim E-Book Gratis
+        </button>
+      </div>
+
+      <!-- 3-TIER PRICING -->
+      <div class="pricing-grid">
+        <!-- BASIC -->
+        <div class="price-card">
+          <div>
+            <div class="tier-label">Starter</div>
+            <h3>PAKET BASIC</h3>
+            <p class="price-desc">Bekal inti membaca &amp; memahami kosakata harian Mesir.</p>
+            <div class="price-box">
+              <span class="price-strike">Rp 99.000</span>
+              <div class="price-now">Rp 49.000</div>
+            </div>
+            <ul class="feature-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> E-Book PDF Interaktif ‘Ammiyah Go!</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 7 Bab Praktis Situasional</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 300+ Kosakata &amp; Frasa Harian</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Tulisan Arab + Cara Baca Logat Kairo</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-navy order-trigger" data-tier="basic" style="width: 100%;">
+            Pilih Paket Basic
+          </button>
+        </div>
+
+        <!-- PRO (BEST SELLER) -->
+        <div class="price-card featured">
+          <span class="popular-badge">BEST SELLER</span>
+          <div>
+            <div class="tier-label">Rekomendasi Utama</div>
+            <h3>PAKET PRO</h3>
+            <p class="price-desc">Dengar langsung pelafalan asli Mesir &amp; bawa cheat sheet ke mana saja.</p>
+            <div class="price-box">
+              <span class="price-strike">Rp 179.000</span>
+              <div class="price-now">Rp 89.000</div>
+            </div>
+            <ul class="feature-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> <strong>Semua isi Paket Basic</strong></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Audio Native Pronunciation Pack (MP3 per bab)</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Pocket Cheat Sheet Siap Cetak</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Panduan Intonasi &amp; Ekspresi Lokal</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-primary order-trigger" data-tier="pro" style="width: 100%;">
+            Ambil Paket Pro Sekarang
+          </button>
+        </div>
+
+        <!-- ULTIMATE -->
+        <div class="price-card ultimate">
+          <div>
+            <div class="tier-label">All-in-One</div>
+            <h3>PAKET ULTIMATE</h3>
+            <p class="price-desc">Pengalaman belajar paling lengkap untuk mahasiswa &amp; traveler.</p>
+            <div class="price-box">
+              <span class="price-strike">Rp 299.000</span>
+              <div class="price-now">Rp 149.000</div>
+            </div>
+            <ul class="feature-list">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> <strong>Semua isi Paket Pro</strong></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Akses Web-App Kamus Pencarian Instan &amp; Kuis</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> E-Book Bonus: Panduan Survival &amp; Biaya Hidup di Kairo</li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Akses Grup Komunitas Pembelajar</li>
+            </ul>
+          </div>
+          <button type="button" class="btn btn-primary order-trigger" data-tier="ultimate" style="width: 100%;">
+            Pilih Paket Ultimate
+          </button>
+        </div>
+      </div>
+
+      <!-- ORDER BUMP & UPSELL HIGHLIGHT BOX -->
+      <div class="bump-upsell-box">
+        <div class="bump-upsell-item">
+          <h4>🔥 Order Bump Spesial Saat Checkout</h4>
+          <p>
+            Tambahkan <strong>Template Chat WA &amp; Tawar-Menawar + Audio Book "Dengerin di Pesawat" (60 Menit)</strong> hanya dengan <strong>+Rp 25.000</strong> (harga normal Rp 59.000).
+          </p>
+        </div>
+        <div class="bump-upsell-item">
+          <h4>⚡ Jalur Upgrade Fleksibel (Upsell Path)</h4>
+          <p>
+            Sudah beli Basic? Kamu bisa upgrade ke <strong>Pro</strong> cukup tambah <strong>Rp 39.000</strong>. Dari Pro ke <strong>Ultimate</strong> cukup tambah <strong>Rp 59.000</strong> kapan saja.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ ACCORDION -->
+  <section id="faq" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Pertanyaan Umum</span>
+        <h2 class="section-title">Masih Ada yang Ingin Ditanyakan?</h2>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item open">
+          <button type="button" class="faq-question">
+            <span>1. Apa perbedaan Arab Fusha dengan ‘Ammiyah Mesir?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            Arab Fusha adalah bahasa resmi kitab, berita, dan perkuliahan. Sedangkan ‘Ammiyah Mesir adalah bahasa percakapan harian yang dipakai sopir taksi, pedagang pasar, pemilik sakan, dan teman ngobrol di Kairo. Menguasai keduanya membuatmu lebih percaya diri di kampus maupun di jalanan.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>2. Apakah cocok untuk pemula yang belum lancar membaca Arab gundul?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            Sangat cocok. Setiap kosakata dan frasa dilengkapi harakat yang jelas, cara baca Latin sesuai logat Kairo, dan terjemahan Bahasa Indonesia. Pada Paket Pro dan Ultimate juga tersedia audio native speaker MP3.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>3. Bagaimana cara mengakses file E-Book, Audio MP3, dan Web-App?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            Setelah pembayaran terkonfirmasi, tautan akses instan dikirimkan langsung ke WhatsApp/email kamu. File PDF dan MP3 bisa diunduh ke HP agar bisa dibuka tanpa internet saat di perjalanan, sedangkan Web-App Kamus &amp; Kuis diakses lewat browser HP.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>4. Apakah tersedia paket khusus untuk rombongan travel atau camaba?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            Ya! Untuk travel umrah plus Mesir atau rombongan keberangkatan calon mahasiswa baru (camaba) minimal 10 orang, silakan isi form pemesanan dan hubungi admin WhatsApp kami untuk mendapatkan penawaran lisensi rombongan.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>5. Apakah materi ini bisa dipakai saat umrah di Arab Saudi?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="faq-answer">
+            Fokus utama ‘Ammiyah Go! adalah dialek Arab Mesir (Kairo), sehingga sangat membantu untuk perjalanan di Mesir (termasuk program Umrah Plus Mesir). Untuk percakapan lokal di Arab Saudi, dialek Hijazi/Saudi memiliki beberapa perbedaan kosakata harian.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="./public/logo.svg" alt="Logo ‘Ammiyah Go!" class="brand-logo" />
+        <div>
+          <span class="brand-name" style="color: #FFFFFF;">‘Ammiyah <span>Go!</span></span>
+          <span class="brand-sub" style="color: #9FB1C8;">Kamus Pocket Arab ‘Ammiyah Mesir – Indonesia</span>
+        </div>
+      </div>
+      <p>© <span id="yearNow"></span> ‘Ammiyah Go! • Disusun oleh Tim Magister Pendidikan Bahasa Arab.</p>
+    </div>
+  </footer>
+
+  <!-- MOBILE STICKY BOTTOM CTA -->
+  <div class="mobile-sticky-cta">
+    <div>
+      <span style="display: block; font-size: 0.7rem; font-weight: 700; color: var(--gold-hover); text-transform: uppercase;">Mulai dari</span>
+      <strong style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.15rem; color: var(--navy);">Rp 49.000</strong>
+    </div>
+    <a href="#harga" class="btn btn-primary" style="flex: 1; padding: 11px 16px;">Pilih Paket Sekarang</a>
+  </div>
+
+  <!-- QUICK ORDER / CHECKOUT MODAL -->
+  <div class="modal-backdrop" id="orderModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Tutup">&times;</button>
+      <span class="eyebrow" style="margin-bottom: 6px;">Konfirmasi Pesanan</span>
+      <h3 id="modalTitle" style="font-size: 1.35rem; font-weight: 800;">Ambil Paket Pilihanmu</h3>
+
+      <div class="modal-summary">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+          <div>
+            <strong id="selectedTierName" style="color: var(--navy); display: block;">PAKET PRO</strong>
+            <span id="selectedTierDesc" style="font-size: 0.82rem; color: var(--text-muted);">E-Book + Audio MP3 + Cheat Sheet</span>
+          </div>
+          <strong id="selectedTierPrice" style="color: var(--navy); font-size: 1.05rem;">Rp 89.000</strong>
+        </div>
+      </div>
+
+      <form id="checkoutForm">
+        <label class="bump-check" id="orderBumpWrapper">
+          <input type="checkbox" id="orderBumpCheckbox" />
+          <span>
+            <strong>+ Tambah Order Bump (+Rp 25.000)</strong><br />
+            Template Chat WA &amp; Tawar-Menawar + Audio Book "Dengerin di Pesawat" (60 Menit) — <em>Normal Rp 59.000</em>.
+          </span>
+        </label>
+
+        <div class="form-group">
+          <label for="buyerName">Nama Lengkap</label>
+          <input type="text" id="buyerName" placeholder="Contoh: Ahmad Fauzan" required />
+        </div>
+
+        <div class="form-group">
+          <label for="buyerWa">Nomor WhatsApp Aktif</label>
+          <input type="tel" id="buyerWa" placeholder="Contoh: 081234567890" required />
+        </div>
+
+        <div class="total-row">
+          <span>Total Pembayaran</span>
+          <span id="totalPriceDisplay">Rp 89.000</span>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          Lanjutkan Pembayaran Sekarang
+        </button>
+      </form>
+
+      <div class="order-confirm-box" id="orderConfirmBox" style="display: none; margin-top: 14px;">
+        <strong>Pesanan Siap Diproses!</strong>
+        <p id="orderConfirmText" style="margin-top: 6px;"></p>
+        <a id="orderRedirectBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="margin-top: 12px; width: 100%;">
+          Buka Halaman Checkout / WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIVE ORDER NOTIFICATION TOAST -->
+  <aside class="social-toast" id="socialToast" aria-live="polite" aria-atomic="true">
+    <div class="toast-avatar" id="toastAvatar">A</div>
+    <div class="toast-text" id="toastMessage">
+      <strong>Ahmad</strong> dari Jakarta baru saja memesan <strong>Paket Pro</strong>
+      <span class="toast-time">baru saja</span>
+    </div>
+    <button type="button" class="toast-close" id="toastCloseBtn" aria-label="Tutup notifikasi">&times;</button>
+  </aside>
+
+  <!-- ==========================================================================
+       MODULAR VANILLA JAVASCRIPT
+       ========================================================================== -->
+  <script>
+    (function () {
+      "use strict";
+
+      /* ------------------------------------------------------------------------
+         1. KONFIGURASI UTAMA (MUDAH DIUBAH UNTUK SCALEV / LANDINGPAX / WA)
+         ------------------------------------------------------------------------ */
+      const CONFIG = {
+        whatsappNumber: "6281234567890", // Format internasional tanpa '+'
+        orderBumpPrice: 25000,
+        // Isi URL checkout Scalev / Landingpax di bawah ini.
+        // Jika kosong (""), form otomatis mengarah ke WhatsApp Business.
+        checkoutUrls: {
+          freebie: "",
+          basic: "",
+          pro: "",
+          ultimate: "",
+        },
+        tiers: {
+          freebie: {
+            name: "FREEBIE: 50 Kosakata Darurat Kairo",
+            desc: "Lead Magnet E-Book PDF Gratis",
+            price: 0,
+            allowBump: false,
+          },
+          basic: {
+            name: "PAKET BASIC (Starter)",
+            desc: "E-Book PDF Interaktif 7 Bab & 300+ Kosakata",
+            price: 49000,
+            allowBump: true,
+          },
+          pro: {
+            name: "PAKET PRO (Best Seller)",
+            desc: "Isi Basic + Audio Native MP3 + Pocket Cheat Sheet",
+            price: 89000,
+            allowBump: true,
+          },
+          ultimate: {
+            name: "PAKET ULTIMATE (All-in-One)",
+            desc: "Isi Pro + Web-App Kamus & Kuis + E-Book Kairo + Grup",
+            price: 149000,
+            allowBump: true,
+          },
+        },
+      };
+
+      const formatRupiah = (num) => {
+        if (num === 0) return "GRATIS (Rp 0)";
+        return "Rp " + num.toLocaleString("id-ID");
+      };
+
+      /* ------------------------------------------------------------------------
+         2. INTERACTIVE SAMPLE PREVIEW (FILTERABLE)
+         ------------------------------------------------------------------------ */
+      const SAMPLES = [
+        {
+          category: "sapaan",
+          categoryLabel: "Sapaan & Jalan",
+          indo: "Apa kabar?",
+          arabic: "إِزَّيَّك؟",
+          latin: "Izzayak? (Lk) / Izzayik? (Pr)",
+          note: "Dalam Fusha: Kaifa haluka? Di Kairo cukup ucapkan 'Izzayak?'.",
+        },
+        {
+          category: "sapaan",
+          categoryLabel: "Sapaan & Jalan",
+          indo: "Maaf / Tidak apa-apa",
+          arabic: "مَعْلِش",
+          latin: "Ma‘lesh",
+          note: "Kata paling ajaib di Mesir untuk minta maaf, menenangkan, atau memaklumi.",
+        },
+        {
+          category: "belanja",
+          categoryLabel: "Belanja & Kuliner",
+          indo: "Berapa harganya?",
+          arabic: "بِكَام دَه؟",
+          latin: "Bikām da?",
+          note: "Wajib hafal saat belanja di Khan el-Khalili, pasar, atau warung.",
+        },
+        {
+          category: "sapaan",
+          categoryLabel: "Sapaan & Jalan",
+          indo: "Di mana...?",
+          arabic: "فِين...؟",
+          latin: "Fēn...?",
+          note: "Dalam Fusha: Aina? Contoh: 'Fēn il-matro?' (Di mana stasiun metro?).",
+        },
+        {
+          category: "belanja",
+          categoryLabel: "Belanja & Kuliner",
+          indo: "Bisa kurang lagi harganya?",
+          arabic: "مُمْكِن أَقَلّ؟",
+          latin: "Mumkin a’all?",
+          note: "Ungkapan sopan dan natural saat menawar harga di pasar Mesir.",
+        },
+      ];
+
+      const sampleGrid = document.getElementById("sampleGrid");
+      const filterBtns = document.querySelectorAll(".filter-btn");
+
+      function renderSamples(filter) {
+        const items = filter === "all" ? SAMPLES : SAMPLES.filter((s) => s.category === filter);
+        sampleGrid.innerHTML = items
+          .map(
+            (item) => `
+          <article class="sample-card">
+            <div class="sample-top">
+              <div>
+                <div class="sample-label">${item.categoryLabel}</div>
+                <div class="sample-indo">${item.indo}</div>
+              </div>
+              <div class="sample-arabic arabic">${item.arabic}</div>
+            </div>
+            <div class="sample-meta">
+              <div class="sample-latin">Cara Baca: ${item.latin}</div>
+              <div class="sample-note">${item.note}</div>
+            </div>
+          </article>
+        `
+          )
+          .join("");
+      }
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderSamples(btn.dataset.filter);
+        });
+      });
+
+      renderSamples("all");
+
+      /* ------------------------------------------------------------------------
+         3. FAQ ACCORDION
+         ------------------------------------------------------------------------ */
+      document.querySelectorAll(".faq-question").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = btn.closest(".faq-item");
+          const isOpen = item.classList.contains("open");
+          document.querySelectorAll(".faq-item").forEach((el) => el.classList.remove("open"));
+          if (!isOpen) item.classList.add("open");
+        });
+      });
+
+      /* ------------------------------------------------------------------------
+         4. QUICK ORDER / CHECKOUT MODAL WITH DYNAMIC ORDER BUMP
+         ------------------------------------------------------------------------ */
+      const modal = document.getElementById("orderModal");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      const orderTriggers = document.querySelectorAll(".order-trigger");
+      const selectedTierName = document.getElementById("selectedTierName");
+      const selectedTierDesc = document.getElementById("selectedTierDesc");
+      const selectedTierPrice = document.getElementById("selectedTierPrice");
+      const orderBumpWrapper = document.getElementById("orderBumpWrapper");
+      const orderBumpCheckbox = document.getElementById("orderBumpCheckbox");
+      const totalPriceDisplay = document.getElementById("totalPriceDisplay");
+      const checkoutForm = document.getElementById("checkoutForm");
+      const orderConfirmBox = document.getElementById("orderConfirmBox");
+      const orderConfirmText = document.getElementById("orderConfirmText");
+      const orderRedirectBtn = document.getElementById("orderRedirectBtn");
+
+      let currentTierKey = "pro";
+
+      function updateModalTotal() {
+        const tier = CONFIG.tiers[currentTierKey];
+        const bumpAdded = tier.allowBump && orderBumpCheckbox.checked;
+        const total = tier.price + (bumpAdded ? CONFIG.orderBumpPrice : 0);
+        totalPriceDisplay.textContent = formatRupiah(total);
+      }
+
+      function openOrderModal(tierKey) {
+        currentTierKey = tierKey;
+        const tier = CONFIG.tiers[tierKey] || CONFIG.tiers.pro;
+        selectedTierName.textContent = tier.name;
+        selectedTierDesc.textContent = tier.desc;
+        selectedTierPrice.textContent = formatRupiah(tier.price);
+
+        orderBumpCheckbox.checked = false;
+        orderBumpWrapper.style.display = tier.allowBump ? "flex" : "none";
+        checkoutForm.style.display = "block";
+        orderConfirmBox.style.display = "none";
+        updateModalTotal();
+
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+      }
+
+      function closeOrderModal() {
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+      }
+
+      orderTriggers.forEach((btn) => {
+        btn.addEventListener("click", () => openOrderModal(btn.dataset.tier));
+      });
+
+      orderBumpCheckbox.addEventListener("change", updateModalTotal);
+      closeModalBtn.addEventListener("click", closeOrderModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeOrderModal();
+      });
+
+      checkoutForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("buyerName").value.trim();
+        const wa = document.getElementById("buyerWa").value.trim();
+        const tier = CONFIG.tiers[currentTierKey];
+        const bumpAdded = tier.allowBump && orderBumpCheckbox.checked;
+        const total = tier.price + (bumpAdded ? CONFIG.orderBumpPrice : 0);
+
+        const customUrl = CONFIG.checkoutUrls[currentTierKey];
+        let targetHref = customUrl;
+
+        if (!customUrl) {
+          const bumpNote = bumpAdded
+            ? " + Order Bump (Template Chat WA & Audio Book +Rp 25.000)"
+            : "";
+          const msg = `Assalamu'alaikum, saya ${name} (${wa}). Saya ingin memesan ${tier.name}${bumpNote}. Total: ${formatRupiah(total)}. Mohon info akses/pembayarannya.`;
+          targetHref = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+        }
+
+        orderConfirmText.textContent = `Terima kasih, ${name}! Total pesanan Anda untuk ${tier.name} adalah ${formatRupiah(total)}.`;
+        orderRedirectBtn.href = targetHref;
+        checkoutForm.style.display = "none";
+        orderConfirmBox.style.display = "block";
+      });
+
+      /* ------------------------------------------------------------------------
+         5. LIVE ORDER NOTIFICATION WIDGET (SOCIAL PROOF TOAST)
+         ------------------------------------------------------------------------ */
+      const RECENT_BUYERS = [
+        { name: "Rizky Pratama", city: "Jakarta", tier: "Paket Pro", time: "baru saja" },
+        { name: "Siti Rahmawati", city: "Bandung", tier: "Paket Ultimate", time: "2 menit lalu" },
+        { name: "Fajar Hidayat", city: "Surabaya", tier: "Paket Pro", time: "4 menit lalu" },
+        { name: "Nadia Putri", city: "Yogyakarta", tier: "Paket Basic", time: "5 menit lalu" },
+        { name: "Muhammad Iqbal", city: "Lampung", tier: "Paket Ultimate", time: "7 menit lalu" },
+        { name: "Aisyah Zahra", city: "Malang", tier: "Paket Pro", time: "9 menit lalu" },
+        { name: "Ilham Maulana", city: "Makassar", tier: "Paket Pro", time: "12 menit lalu" },
+      ];
+
+      const socialToast = document.getElementById("socialToast");
+      const toastAvatar = document.getElementById("toastAvatar");
+      const toastMessage = document.getElementById("toastMessage");
+      const toastCloseBtn = document.getElementById("toastCloseBtn");
+
+      let toastIndex = 0;
+      let toastDismissed = false;
+      let hideTimer = null;
+      let nextTimer = null;
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      function showNextToast() {
+        if (toastDismissed) return;
+        const buyer = RECENT_BUYERS[toastIndex % RECENT_BUYERS.length];
+        toastIndex++;
+
+        toastAvatar.textContent = buyer.name.charAt(0).toUpperCase();
+        toastMessage.innerHTML = `
+          <strong>${buyer.name}</strong> dari ${buyer.city} baru saja memesan <strong>${buyer.tier}</strong>
+          <span class="toast-time">${buyer.time}</span>
+        `;
+
+        socialToast.classList.add("visible");
+
+        hideTimer = setTimeout(() => {
+          socialToast.classList.remove("visible");
+          const delay = 9000 + Math.floor(Math.random() * 5000); // ~9-14 detik
+          nextTimer = setTimeout(showNextToast, delay);
+        }, 5000);
+      }
+
+      toastCloseBtn.addEventListener("click", () => {
+        toastDismissed = true;
+        socialToast.classList.remove("visible");
+        clearTimeout(hideTimer);
+        clearTimeout(nextTimer);
+      });
+
+      if (!prefersReducedMotion) {
+        nextTimer = setTimeout(showNextToast, 4500);
+      }
+
+      // Dynamic Year
+      document.getElementById("yearNow").textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

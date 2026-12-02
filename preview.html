@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="./public/logo.svg" />
+    <title>’Ammiyah Go! | Kamus Arab Mesir – Indonesia untuk Wisatawan</title>
+    <meta
+      name="description"
+      content="Belajar Bahasa Arab Mesir lebih mudah dengan ’Ammiyah Go! Kamus praktis Indonesia–Arab Mesir dilengkapi e-book interaktif, audio native pronunciation, cheat sheet, dan web-app untuk perjalananmu."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              navy: { DEFAULT: '#172554', dark: '#0F172A', light: '#1E3A8A' },
+              royal: { DEFAULT: '#2563EB', hover: '#1D4ED8' },
+              skysoft: '#DBEAFE',
+              gold: { DEFAULT: '#D6AD60', light: '#F3E5AB', dark: '#B58938' },
+              surface: '#F8FAFC',
+            },
+            fontFamily: {
+              heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+              body: ['Inter', 'sans-serif'],
+              arabic: ['"Noto Naskh Arabic"', 'Amiri', 'serif'],
+            },
+            boxShadow: {
+              soft: '0 10px 30px -10px rgba(23, 37, 84, 0.08)',
+              'gold-glow': '0 15px 40px -10px rgba(214, 173, 96, 0.35)',
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body { font-family: 'Inter', sans-serif; color: #0F172A; background: #F8FAFC; }
+      h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; }
+      .font-arabic { font-family: 'Noto Naskh Arabic', serif; direction: rtl; }
+      .gold-gradient-bg { background: linear-gradient(135deg, #D6AD60 0%, #E7C882 50%, #B58938 100%); }
+      .pattern-egypt {
+        background-image: radial-gradient(rgba(214, 173, 96, 0.14) 1px, transparent 1px),
+          radial-gradient(rgba(37, 99, 235, 0.08) 1px, transparent 1px);
+        background-size: 28px 28px;
+        background-position: 0 0, 14px 14px;
+      }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body class="antialiased selection:bg-[#DBEAFE] selection:text-[#172554]">
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const { useState, useEffect, useRef } = React;
+
+      const SITE_CONFIG = {
+        brandName: "’AMMIYAH GO!",
+        subtitle: "Kamus Pocket Arab Mesir – Indonesia",
+        whatsappNumber: "6281234567890",
+        checkoutUrls: {
+          BASIC_CHECKOUT_URL: "",
+          PRO_CHECKOUT_URL: "",
+          ULTIMATE_CHECKOUT_URL: "",
+        },
+        pricing: {
+          basic: {
+            id: "basic",
+            name: "AMMIYAH GO BASIC",
+            normalPrice: "Rp99.000",
+            promoPrice: "Rp49.000",
+            promoRangeNote: "Harga promo Rp49.000 – Rp59.000",
+            discountLabel: "Hemat 50%",
+            ctaText: "Ambil Paket Basic",
+          },
+          pro: {
+            id: "pro",
+            name: "AMMIYAH GO PRO",
+            normalPrice: "Rp179.000",
+            promoPrice: "Rp89.000",
+            promoRangeNote: "Harga promo Rp89.000 – Rp99.000",
+            discountLabel: "Hemat 50%",
+            ctaText: "Upgrade ke Paket Pro",
+          },
+          ultimate: {
+            id: "ultimate",
+            name: "AMMIYAH GO ULTIMATE",
+            normalPrice: "Rp299.000",
+            promoPrice: "Rp149.000",
+            promoRangeNote: "Harga promo Rp149.000 – Rp179.000",
+            discountLabel: "Hemat 50%",
+            ctaText: "Ambil Paket Ultimate",
+          },
+        },
+        publisher: {
+          name: "Tim Penerbit ’Ammiyah Go",
+          email: "halo@ammiyahgo.id",
+          csHours: "Senin – Sabtu, 09.00 – 17.00 WIB",
+        },
+      };
+
+      function getCheckoutLink(packageKey) {
+        const map = {
+          basic: { url: SITE_CONFIG.checkoutUrls.BASIC_CHECKOUT_URL, label: "Basic" },
+          pro: { url: SITE_CONFIG.checkoutUrls.PRO_CHECKOUT_URL, label: "Pro" },
+          ultimate: { url: SITE_CONFIG.checkoutUrls.ULTIMATE_CHECKOUT_URL, label: "Ultimate" },
+        };
+        const target = map[packageKey] || map.pro;
+        if (target.url && target.url.trim() !== "") return target.url;
+        const msg = `Assalamu'alaikum, saya tertarik membeli produk ’Ammiyah Go. Saya ingin mengambil Paket ${target.label}. Mohon informasi cara pembayarannya.`;
+        return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+      }
+
+      function getWhatsAppDirectLink() {
+        const msg = "Assalamu'alaikum, saya ingin bertanya tentang produk ’Ammiyah Go! Kamus Pocket Arab Mesir – Indonesia.";
+        return `https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+      }
+
+      function Icon({ name, className = "w-5 h-5" }) {
+        const ref = useRef(null);
+        useEffect(() => {
+          if (ref.current && window.lucide && window.lucide.icons[name]) {
+            const svg = window.lucide.createElement(window.lucide.icons[name]);
+            svg.setAttribute("class", className);
+            ref.current.innerHTML = "";
+            ref.current.appendChild(svg);
+          }
+        }, [name, className]);
+        return <span ref={ref} className="inline-flex items-center justify-center shrink-0" />;
+      }
+
+      const NAV_LINKS = [
+        { label: "Beranda", href: "#beranda" },
+        { label: "Keunggulan", href: "#keunggulan" },
+        { label: "Isi Produk", href: "#isi-produk" },
+        { label: "Harga Paket", href: "#harga-paket" },
+        { label: "FAQ", href: "#faq" },
+      ];
+
+      const PROBLEMS = [
+        { emoji: "🛍️", title: "Bingung Menawar?", desc: "Tidak tahu bagaimana bertanya harga atau menawar barang di Khan el-Khalili.", icon: "ShoppingBag" },
+        { emoji: "🚕", title: "Kesulitan Transportasi?", desc: "Bingung menjelaskan tujuan kepada sopir taksi atau bertanya arah.", icon: "CarTaxiFront" },
+        { emoji: "🍽️", title: "Bingung Memesan Makanan?", desc: "Tidak tahu cara membaca menu atau menanyakan makanan halal.", icon: "Utensils" },
+        { emoji: "🚨", title: "Tidak Siap Situasi Darurat?", desc: "Kesulitan menjelaskan kebutuhan ketika kehilangan barang, sakit, atau membutuhkan bantuan.", icon: "AlertTriangle" },
+      ];
+
+      const CHAPTERS = [
+        { num: "01", title: "BASIC CONVERSATION", desc: "Percakapan dasar, salam, sapaan, perkenalan, dan ungkapan sehari-hari.", icon: "MessageCircle", ar: "أَهْلًا وَسَهْلًا", lat: "Ahlan wa sahlan", id: "Selamat datang / Halo" },
+        { num: "02", title: "AIRPORT & ARRIVAL", desc: "Percakapan di bandara, imigrasi, bagasi, dan kedatangan.", icon: "PlaneLanding", ar: "فِين الشُّنَط؟", lat: "Fēn isy-syunaṭ?", id: "Di mana pengambilan bagasi?" },
+        { num: "03", title: "HOTEL & ACCOMMODATION", desc: "Reservasi, check-in, fasilitas hotel, dan kebutuhan penginapan.", icon: "Building2", ar: "عِنْدِي حَجْز", lat: "‘Indī ḥagz", id: "Saya punya reservasi" },
+        { num: "04", title: "KHAN EL-KHALILI & SHOPPING", desc: "Menawar harga, berbelanja, membeli oleh-oleh, dan berinteraksi dengan pedagang.", icon: "ShoppingBag", ar: "بِكَام دَه؟", lat: "Bikām da?", id: "Berapa harga ini?" },
+        { num: "05", title: "TRANSPORTATION & DIRECTIONS", desc: "Taksi, Uber, metro, bus, petunjuk arah, dan perjalanan.", icon: "Navigation", ar: "عَلَى طُول", lat: "‘Alā ṭūl", id: "Lurus terus" },
+        { num: "06", title: "HALAL FOOD & CULINARY", desc: "Memesan makanan, mengenali kuliner Mesir, dan menanyakan bahan makanan.", icon: "UtensilsCrossed", ar: "عَايِز كُشَرِي", lat: "‘Āyiz kusyarī", id: "Saya mau pesan Koshary" },
+        { num: "07", title: "EMERGENCY & SAFETY", desc: "Kehilangan barang, sakit, meminta bantuan, dan komunikasi darurat.", icon: "ShieldAlert", ar: "مُحْتَاج مُسَاعَدَة", lat: "Muḥtāg musā‘adah", id: "Saya butuh bantuan" },
+      ];
+
+      const FAQS = [
+        { q: "Apa itu ’Ammiyah Go?", a: "’Ammiyah Go adalah panduan komunikasi dan kamus pocket Bahasa Indonesia–Arab Mesir (dialek Ammiyah) yang dirancang khusus untuk wisatawan Indonesia, jamaah umrah plus Mesir, mahasiswa, dan pelancong Muslim agar lebih percaya diri berkomunikasi di Mesir." },
+        { q: "Apa perbedaan Arab Fusha dan Arab Ammiyah Mesir?", a: "Arab Fusha adalah bahasa Arab baku yang digunakan dalam Al-Qur'an, berita, dan dokumen resmi. Sementara Arab Ammiyah Mesir adalah bahasa percakapan sehari-hari yang benar-benar dipakai oleh masyarakat lokal di jalanan, pasar Khan el-Khalili, taksi, restoran, dan hotel di Mesir." },
+        { q: "Apakah produk ini cocok untuk pemula?", a: "Sangat cocok. Materi disusun tanpa tata bahasa yang rumit, langsung berfokus pada ungkapan praktis per situasi perjalanan sehingga pemula bisa langsung mempraktikkannya." },
+        { q: "Apakah saya harus bisa membaca huruf Arab?", a: "Tidak harus. Setiap kosakata dan frasa di ’Ammiyah Go selalu dilengkapi dengan tulisan Arab, transliterasi Latin yang mudah dibaca oleh lidah Indonesia, serta terjemahan Bahasa Indonesia." },
+        { q: "Apakah PDF bisa dibuka melalui HP?", a: "Ya, e-book PDF interaktif dirancang mobile-friendly sehingga nyaman dibaca di layar smartphone Android maupun iPhone, serta dapat dibuka di tablet atau laptop." },
+        { q: "Bagaimana cara mengakses audio?", a: "Setelah pembelian Paket Pro atau Ultimate terkonfirmasi, kamu akan mendapatkan tautan akses digital untuk memutar atau mengakses koleksi audio native pronunciation melalui perangkatmu." },
+        { q: "Apakah audio tersedia di semua paket?", a: "Tidak. Fitur Audio Native Pronunciation tersedia mulai dari Paket Pro dan Paket Ultimate. Paket Basic berfokus pada e-book PDF interaktif." },
+        { q: "Apa perbedaan Basic, Pro, dan Ultimate?", a: "Paket Basic berisi e-book PDF interaktif (7 bab, 300+ kosakata & transliterasi). Paket Pro menambahkan Audio Native Pronunciation dan Printable Travel Cheat Sheet. Paket Ultimate mencakup semua fitur Pro ditambah Web-App Kamus Pencarian Instan, Mini Quiz interaktif, E-book Survival & Biaya Hidup Kairo, serta akses grup belajar." },
+        { q: "Apakah web-app bisa digunakan melalui smartphone?", a: "Ya, Web-App Kamus Pencarian Instan (khusus Paket Ultimate) dirancang responsif untuk browser smartphone sehingga mudah digunakan saat sedang berada di perjalanan." },
+        { q: "Apakah saya perlu koneksi internet?", a: "Untuk e-book PDF yang sudah diunduh ke HP, kamu bisa membacanya tanpa koneksi internet. Namun, untuk mengakses Web-App Kamus Pencarian Instan, Mini Quiz, dan streaming materi online lainnya, kamu tetap memerlukan koneksi internet." },
+        { q: "Bagaimana cara mendapatkan produk setelah pembayaran?", a: "Setelah pembayaran dikonfirmasi melalui halaman checkout atau admin WhatsApp Business, tautan akses materi digital beserta panduan penggunaannya akan dikirimkan langsung kepada kamu." },
+        { q: "Apakah materi ini bisa digunakan di Arab Saudi?", a: "Produk ini berfokus khusus pada dialek Arab Ammiyah Mesir dan tidak menggantikan ungkapan lokal Arab Saudi/Hijazi. Meskipun beberapa sapaan dasar atau kata serapan umum dapat dipahami, kosakata harian, logat, dan ungkapan khasnya ditujukan untuk perjalanan di Mesir (termasuk jamaah umrah plus Mesir saat berada di Mesir)." },
+      ];
+
+      function App() {
+        const [menuOpen, setMenuOpen] = useState(false);
+        const [openFaq, setOpenFaq] = useState(0);
+        const [isPlaying, setIsPlaying] = useState(false);
+
+        const playSample = () => {
+          setIsPlaying(true);
+          if ("speechSynthesis" in window) {
+            try {
+              window.speechSynthesis.cancel();
+              const u = new SpeechSynthesisUtterance("بكام ده");
+              u.lang = "ar-EG";
+              u.rate = 0.85;
+              u.onend = () => setIsPlaying(false);
+              window.speechSynthesis.speak(u);
+              setTimeout(() => setIsPlaying(false), 1600);
+              return;
+            } catch {}
+          }
+          setTimeout(() => setIsPlaying(false), 1400);
+        };
+
+        return (
+          <div className="min-h-screen flex flex-col">
+            {/* NAVBAR */}
+            <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 md:h-20">
+                <a href="#beranda" className="flex items-center gap-2.5 group">
+                  <img src="./public/logo.svg" alt="Logo ’Ammiyah Go!" className="w-10 h-10 rounded-xl shadow-sm group-hover:scale-105 transition-transform" />
+                  <div>
+                    <div className="font-heading font-extrabold text-lg text-[#172554] leading-none">
+                      ’AMMIYAH <span className="text-[#D6AD60]">GO!</span>
+                    </div>
+                    <div className="text-[11px] text-slate-500 hidden sm:block mt-0.5">Kamus Pocket Arab Mesir – Indonesia</div>
+                  </div>
+                </a>
+                <nav className="hidden md:flex items-center gap-7">
+                  {NAV_LINKS.map((l) => (
+                    <a key={l.href} href={l.href} className="text-sm font-medium text-slate-600 hover:text-[#172554]">{l.label}</a>
+                  ))}
+                </nav>
+                <div className="hidden md:block">
+                  <a href="#harga-paket" className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#172554] hover:bg-[#2563EB] text-white text-sm font-semibold">
+                    <span>Pilih Paket</span>
+                    <Icon name="ArrowRight" className="w-4 h-4 text-[#D6AD60]" />
+                  </a>
+                </div>
+                <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden p-2 text-[#172554]" aria-label="Menu">
+                  <Icon name={menuOpen ? "X" : "Menu"} className="w-6 h-6" />
+                </button>
+              </div>
+              {menuOpen && (
+                <div className="md:hidden bg-white border-t border-slate-100 p-4 space-y-2">
+                  {NAV_LINKS.map((l) => (
+                    <a key={l.href} href={l.href} onClick={() => setMenuOpen(false)} className="block px-3 py-2 rounded-lg text-slate-700 font-medium">{l.label}</a>
+                  ))}
+                </div>
+              )}
+            </header>
+
+            <main className="flex-1">
+              {/* HERO */}
+              <section id="beranda" className="py-12 sm:py-20 pattern-egypt">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                  <div className="lg:col-span-6 text-center lg:text-left">
+                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#172554] text-white text-xs sm:text-sm font-semibold mb-6">
+                      <span>🇪🇬</span>
+                      <span className="text-[#F3E5AB]">EGYPTIAN ARABIC TRAVEL GUIDE</span>
+                    </div>
+                    <h1 className="font-heading text-3xl sm:text-4xl lg:text-[46px] font-extrabold text-[#172554] leading-[1.16] mb-5">
+                      Jangan Sampai Liburan ke Mesir, Tapi <span className="text-[#2563EB]">Bingung Mau Ngomong Apa!</span>
+                    </h1>
+                    <p className="text-base sm:text-lg text-slate-600 mb-3">
+                      Belajar percakapan Arab Mesir jadi lebih mudah dengan <strong className="text-[#172554]">’Ammiyah Go!</strong>
+                    </p>
+                    <p className="text-sm sm:text-base text-slate-600 mb-8">
+                      Panduan praktis Bahasa Indonesia–Arab Mesir yang membantumu berkomunikasi saat belanja, naik transportasi, menikmati kuliner, mengunjungi tempat wisata, hingga menghadapi situasi darurat.
+                    </p>
+                    <div className="flex flex-col sm:flex-row gap-3.5 justify-center lg:justify-start mb-8">
+                      <a href="#harga-paket" className="px-7 py-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold shadow-lg">🚀 Dapatkan ’Ammiyah Go Sekarang</a>
+                      <a href="#isi-produk" className="px-6 py-4 rounded-xl bg-white border border-slate-200 text-[#172554] font-semibold">Lihat Isi Paket</a>
+                    </div>
+                    <div className="flex flex-wrap justify-center lg:justify-start gap-x-5 gap-y-2 pt-3 border-t border-slate-200">
+                      {["300+ Kosakata & Frasa", "7 Bab Praktis", "Audio Pelafalan", "Mobile-Friendly", "Cocok untuk Pemula"].map((t) => (
+                        <span key={t} className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-slate-700">
+                          <Icon name="CheckCircle2" className="w-4 h-4 text-[#2563EB]" /> {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="lg:col-span-6">
+                    <div className="rounded-3xl bg-white p-3 sm:p-4 shadow-2xl border border-[#D6AD60]/40">
+                      <img src="./public/images/product-hero.jpg" alt="Mockup ’Ammiyah Go!" className="w-full rounded-2xl object-cover" />
+                      <div className="mt-3 rounded-2xl bg-[#172554] px-4 py-3 flex items-center justify-between text-white">
+                        <div className="flex items-center gap-3">
+                          <div className="w-9 h-9 rounded-xl bg-[#D6AD60] text-[#172554] flex items-center justify-center"><Icon name="Volume2" className="w-5 h-5" /></div>
+                          <div>
+                            <p className="text-xs font-bold text-[#F3E5AB]">E-Book + Audio Native + Travel Cheat Sheet</p>
+                            <p className="text-[11px] text-blue-200">Siap dibuka lewat HP kapan saja selama di Mesir</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* PROBLEM */}
+              <section className="py-16 sm:py-20 bg-white border-t border-slate-100">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                  <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#172554] text-center mb-12">
+                    Sudah Sampai Mesir, Tapi Masih Bingung Cara Berkomunikasi?
+                  </h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    {PROBLEMS.map((p) => (
+                      <div key={p.title} className="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-6">
+                        <div className="flex justify-between items-center mb-4">
+                          <span className="text-2xl">{p.emoji}</span>
+                          <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-[#172554]"><Icon name={p.icon} className="w-5 h-5" /></div>
+                        </div>
+                        <h3 className="font-heading text-lg font-bold text-[#172554] mb-2">{p.title}</h3>
+                        <p className="text-sm text-slate-600">{p.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="mt-10 text-center font-semibold text-[#172554]">“Perjalanan yang menyenangkan dimulai dari komunikasi yang lebih mudah.”</p>
+                </div>
+              </section>
+
+              {/* SOLUTION */}
+              <section id="keunggulan" className="py-16 sm:py-20 bg-[#F8FAFC] border-t border-slate-200/70">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                  <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#172554] mb-3">Kenalan dengan ’AMMIYAH GO!</h2>
+                  <p className="text-[#2563EB] font-semibold mb-2">Bukan sekadar kamus biasa.</p>
+                  <p className="text-slate-600 max-w-2xl mx-auto mb-12">’Ammiyah Go adalah travel language kit yang dirancang untuk membantumu memahami dan menggunakan dialek Arab Mesir dalam situasi sehari-hari.</p>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                    {[
+                      { n: "01", t: "PRAKTIS", d: "Tidak perlu belajar tata bahasa yang rumit. Langsung pelajari ungkapan yang bisa digunakan.", i: "Zap" },
+                      { n: "02", t: "MUDAH DIPAHAMI", d: "Setiap ungkapan dilengkapi tulisan Arab, transliterasi Latin, dan terjemahan Indonesia.", i: "BookOpenCheck" },
+                      { n: "03", t: "SIAP DIGUNAKAN", d: "Buka melalui smartphone kapan saja ketika membutuhkan bantuan komunikasi.", i: "Smartphone" },
+                    ].map((s) => (
+                      <div key={s.n} className="rounded-2xl bg-white p-7 border border-slate-200 shadow-soft">
+                        <div className="w-12 h-12 rounded-2xl bg-[#172554] text-[#D6AD60] flex items-center justify-center mb-4"><Icon name={s.i} className="w-6 h-6" /></div>
+                        <h3 className="font-heading text-xl font-extrabold text-[#172554] mb-2">{s.t}</h3>
+                        <p className="text-slate-600 text-sm sm:text-base">{s.d}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
+              {/* PRODUCT CONTENT */}
+              <section id="isi-produk" className="py-16 sm:py-20 bg-white border-t border-slate-100">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                  <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#172554] text-center mb-12">
+                    Semua Kebutuhan Komunikasimu dalam Satu Panduan!
+                  </h2>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {CHAPTERS.map((c) => (
+                      <div key={c.num} className="rounded-2xl bg-[#F8FAFC] border border-slate-200 p-6 flex flex-col justify-between">
+                        <div>
+                          <div className="flex justify-between items-center mb-4">
+                            <div className="w-10 h-10 rounded-xl bg-[#172554] text-[#D6AD60] flex items-center justify-center"><Icon name={c.icon} className="w-5 h-5" /></div>
+                            <span className="text-xs font-bold text-[#2563EB] bg-[#DBEAFE] px-2.5 py-1 rounded-full">BAB {c.num}</span>
+                          </div>
+                          <h3 className="font-heading text-lg font-extrabold text-[#172554] mb-2">{c.num}. {c.title}</h3>
+                          <p className="text-sm text-slate-600 mb-4">{c.desc}</p>
+                        </div>
+                        <div className="rounded-xl bg-white border border-slate-200 p-3 flex justify-between items-center">
+                          <div>
+                            <p className="text-xs font-bold text-[#2563EB]">{c.lat}</p>
+                            <p className="text-xs text-slate-500">{c.id}</p>
+                          </div>
+                          <p className="font-arabic text-lg font-bold text-[#172554]">{c.ar}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
+              {/* HOW IT WORKS */}
+              <section className="py-16 sm:py-20 bg-[#172554] text-white">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                  <div className="lg:col-span-7 space-y-4">
+                    <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold mb-6">Cara Menggunakannya? Gampang Banget!</h2>
+                    {[
+                      { s: "STEP 1", t: "PILIH SITUASI", d: "Tentukan kebutuhan komunikasi yang sedang kamu hadapi." },
+                      { s: "STEP 2", t: "TEMUKAN UNGKAPAN", d: "Baca tulisan Arab, transliterasi Latin, dan terjemahan Indonesia." },
+                      { s: "STEP 3", t: "DENGARKAN & PRAKTIKKAN", d: "Gunakan audio pelafalan pada paket yang menyediakan fitur audio." },
+                    ].map((st, i) => (
+                      <div key={st.s} className="flex gap-4 rounded-2xl bg-white/10 border border-white/15 p-5">
+                        <div className="w-10 h-10 rounded-xl bg-[#D6AD60] text-[#172554] font-extrabold flex items-center justify-center shrink-0">{i + 1}</div>
+                        <div>
+                          <span className="text-xs font-bold text-[#F3E5AB]">{st.s}</span>
+                          <h3 className="font-heading text-lg font-bold">{st.t}</h3>
+                          <p className="text-sm text-blue-100">{st.d}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="lg:col-span-5 flex justify-center">
+                    <div className="w-full max-w-[340px] rounded-3xl bg-white/10 p-3.5 border border-[#D6AD60]/50 shadow-2xl">
+                      <div className="rounded-2xl overflow-hidden bg-slate-900 mb-3">
+                        <img src="./public/images/product-khan-khalili-phone.jpg" alt="Contoh penggunaan ’Ammiyah Go di Pasar Kairo" className="w-full h-auto object-cover" />
+                      </div>
+                      <button onClick={playSample} className="w-full py-3.5 px-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-sm flex items-center justify-center gap-2">
+                        <Icon name="Volume2" className="w-5 h-5" />
+                        <span>{isPlaying ? "Memutar Pelafalan: Bikām da?" : "Dengarkan Audio: Bikām da?"}</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* PRICING */}
+              <section id="harga-paket" className="py-16 sm:py-24 bg-[#F8FAFC]">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                  <div className="text-center mb-14">
+                    <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#172554] mb-3">
+                      Pilih Paket Terbaik untuk Perjalananmu ke Mesir!
+                    </h2>
+                    <p className="text-slate-600">Mulai belajar Arab Mesir sesuai kebutuhan dan pengalaman perjalanan yang kamu inginkan.</p>
+                  </div>
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+                    {/* BASIC */}
+                    <div className="rounded-3xl bg-white border border-slate-200 p-8 shadow-soft flex flex-col justify-between">
+                      <div>
+                        <div className="flex justify-between mb-3">
+                          <span className="text-xs font-bold bg-slate-100 px-3 py-1 rounded-full">BASIC</span>
+                          <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Hemat 50%</span>
+                        </div>
+                        <h3 className="font-heading text-xl font-extrabold text-[#172554]">📘 AMMIYAH GO BASIC</h3>
+                        <p className="text-sm text-slate-600 mt-1 mb-5">“Langkah pertama untuk mulai berbicara Arab Mesir.”</p>
+                        <div className="mb-6 pb-5 border-b border-slate-100">
+                          <span className="text-sm text-slate-400 line-through">Rp99.000</span>
+                          <div className="font-heading text-4xl font-extrabold text-[#172554]">Rp49.000</div>
+                          <p className="text-xs text-slate-500">Harga promo Rp49.000 – Rp59.000</p>
+                        </div>
+                        <ul className="space-y-2.5 text-sm text-slate-700 mb-8">
+                          {["E-book PDF interaktif", "7 bab pembelajaran", "300+ kosakata dan frasa", "Tulisan Arab Mesir", "Transliterasi Latin", "Terjemahan Bahasa Indonesia", "Mobile-friendly", "Akses materi digital"].map((f) => (
+                            <li key={f} className="flex gap-2"><Icon name="Check" className="w-4 h-4 text-[#2563EB]" />{f}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <a href={getCheckoutLink("basic")} target="_blank" className="w-full text-center py-3.5 rounded-xl bg-[#172554] hover:bg-[#2563EB] text-white font-semibold">Ambil Paket Basic</a>
+                    </div>
+
+                    {/* PRO */}
+                    <div className="relative rounded-3xl bg-white border-2 border-[#D6AD60] p-8 shadow-gold-glow flex flex-col justify-between">
+                      <span className="absolute -top-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full gold-gradient-bg text-[#172554] text-xs font-extrabold">⭐ BEST SELLER</span>
+                      <div>
+                        <div className="flex justify-between mb-3 mt-2">
+                          <span className="text-xs font-bold bg-[#F3E5AB] text-[#172554] px-3 py-1 rounded-full">PRO</span>
+                          <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">Hemat 50%</span>
+                        </div>
+                        <h3 className="font-heading text-xl font-extrabold text-[#172554]">🎧 AMMIYAH GO PRO</h3>
+                        <p className="text-sm text-slate-600 mt-1 mb-5">“Belajar lebih mudah dengan audio pelafalan langsung.”</p>
+                        <div className="mb-6 pb-5 border-b border-slate-100">
+                          <span className="text-sm text-slate-400 line-through">Rp179.000</span>
+                          <div className="font-heading text-4xl font-extrabold text-[#172554]">Rp89.000</div>
+                          <p className="text-xs text-slate-500">Harga promo Rp89.000 – Rp99.000</p>
+                        </div>
+                        <ul className="space-y-2.5 text-sm text-slate-700 mb-8">
+                          {["Semua fitur Paket Basic", "Audio Native Pronunciation", "Audio pelafalan ungkapan", "Travel Cheat Sheet siap cetak", "Quick Reference Guide", "Panduan pengucapan", "Materi praktis untuk perjalanan"].map((f) => (
+                            <li key={f} className="flex gap-2"><Icon name="Check" className="w-4 h-4 text-[#D6AD60]" />{f}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <a href={getCheckoutLink("pro")} target="_blank" className="w-full text-center py-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold shadow-lg">Upgrade ke Paket Pro</a>
+                    </div>
+
+                    {/* ULTIMATE */}
+                    <div className="rounded-3xl bg-[#172554] text-white p-8 shadow-xl flex flex-col justify-between">
+                      <div>
+                        <div className="flex justify-between mb-3">
+                          <span className="text-xs font-extrabold bg-[#F3E5AB] text-[#172554] px-3 py-1 rounded-full">🚀 COMPLETE EXPERIENCE</span>
+                          <span className="text-xs font-bold text-[#F3E5AB] bg-white/10 px-2.5 py-1 rounded-full">Hemat 50%</span>
+                        </div>
+                        <h3 className="font-heading text-xl font-extrabold">AMMIYAH GO ULTIMATE</h3>
+                        <p className="text-sm text-blue-200 mt-1 mb-5">“Pengalaman belajar dan persiapan perjalanan yang lebih lengkap.”</p>
+                        <div className="mb-6 pb-5 border-b border-white/15">
+                          <span className="text-sm text-blue-300/70 line-through">Rp299.000</span>
+                          <div className="font-heading text-4xl font-extrabold text-[#F3E5AB]">Rp149.000</div>
+                          <p className="text-xs text-blue-200">Harga promo Rp149.000 – Rp179.000</p>
+                        </div>
+                        <ul className="space-y-2.5 text-sm text-blue-100 mb-8">
+                          {["Semua fitur Paket Pro", "Web-App Kamus Pencarian Instan", "Fitur pencarian kosakata", "Mini Quiz interaktif", "E-book Survival & Biaya Hidup Kairo", "Akses grup belajar", "Materi tambahan perjalanan", "Panduan penggunaan produk"].map((f) => (
+                            <li key={f} className="flex gap-2"><Icon name="Check" className="w-4 h-4 text-[#D6AD60]" />{f}</li>
+                          ))}
+                        </ul>
+                      </div>
+                      <a href={getCheckoutLink("ultimate")} target="_blank" className="w-full text-center py-3.5 rounded-xl gold-gradient-bg text-[#172554] font-bold">Ambil Paket Ultimate</a>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* EMOTIONAL SALES */}
+              <section className="py-16 sm:py-20 bg-white border-t border-slate-100">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                  <div className="lg:col-span-6">
+                    <img src="./public/images/cairo-travel-scene.jpg" alt="Khan el-Khalili Kairo" className="rounded-3xl w-full h-[360px] object-cover shadow-xl" />
+                  </div>
+                  <div className="lg:col-span-6">
+                    <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#172554] mb-4">
+                      Bayangkan Ketika Kamu Bisa Berkomunikasi Langsung dengan Orang Mesir!
+                    </h2>
+                    <p className="text-slate-600 mb-4">Bayangkan kamu sedang berada di Khan el-Khalili. Kamu tidak perlu lagi hanya menunjuk barang atau membuka Google Translate. Kamu bisa bertanya langsung:</p>
+                    <div className="rounded-2xl bg-[#F8FAFC] border-l-4 border-[#D6AD60] p-5 mb-5 flex justify-between items-center">
+                      <div>
+                        <p className="text-xl font-extrabold text-[#2563EB]">Bikām da?</p>
+                        <p className="text-sm text-slate-600">Berapa harga ini?</p>
+                      </div>
+                      <p className="font-arabic text-3xl font-bold text-[#172554]">بِكَام دَه؟</p>
+                    </div>
+                    <p className="text-[#172554] font-semibold italic mb-6">“Perjalanan bukan hanya tentang tempat yang dikunjungi, tetapi juga pengalaman dan interaksi yang kita rasakan.”</p>
+                    <a href="#harga-paket" className="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-[#2563EB] text-white font-semibold">Mulai Persiapkan Perjalananmu!</a>
+                  </div>
+                </div>
+              </section>
+
+              {/* FAQ */}
+              <section id="faq" className="py-16 sm:py-20 bg-[#F8FAFC] border-t border-slate-200/70">
+                <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                  <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#172554] text-center mb-10">Pertanyaan yang Sering Diajukan (FAQ)</h2>
+                  <div className="space-y-3">
+                    {FAQS.map((item, idx) => (
+                      <div key={item.q} className="rounded-2xl bg-white border border-slate-200 overflow-hidden">
+                        <button onClick={() => setOpenFaq(openFaq === idx ? -1 : idx)} className="w-full flex justify-between items-center p-5 text-left font-heading font-bold text-sm sm:text-base text-[#172554]">
+                          <span>{idx + 1}. {item.q}</span>
+                          <Icon name="ChevronDown" className={`w-5 h-5 text-[#2563EB] transition-transform ${openFaq === idx ? "rotate-180" : ""}`} />
+                        </button>
+                        {openFaq === idx && <div className="px-5 pb-5 text-sm text-slate-600 border-t border-slate-100 pt-3">{item.a}</div>}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </section>
+
+              {/* FINAL CTA */}
+              <section className="py-16 sm:py-24 bg-[#172554] text-white text-center">
+                <div className="max-w-4xl mx-auto px-4">
+                  <h2 className="font-heading text-3xl sm:text-4xl font-extrabold mb-4">
+                    Mesir Sudah Menunggu. <span className="text-[#D6AD60]">Jangan Biarkan Bahasa Menjadi Penghalang!</span>
+                  </h2>
+                  <p className="text-blue-100 mb-8">Persiapkan perjalananmu sekarang dengan panduan praktis Bahasa Arab Mesir. Pilih paket favoritmu dan mulai belajar dari ungkapan sederhana.</p>
+                  <a href="#harga-paket" className="inline-flex items-center gap-2 px-8 py-4 rounded-xl gold-gradient-bg text-[#172554] font-extrabold text-lg">🚀 DAPATKAN AMMIYAH GO SEKARANG</a>
+                  <p className="mt-4 text-sm text-[#F3E5AB]">“Belajar sedikit demi sedikit, berani berbicara di setiap perjalanan.”</p>
+                </div>
+              </section>
+            </main>
+
+            <footer className="bg-[#0F172A] text-slate-400 py-8 pb-24 md:pb-8">
+              <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="flex items-center gap-2.5">
+                  <img src="./public/logo.svg" alt="Logo ’Ammiyah Go!" className="w-8 h-8 rounded-lg" />
+                  <span className="font-heading font-bold text-white text-sm">’AMMIYAH <span className="text-[#D6AD60]">GO!</span></span>
+                </div>
+                <span className="text-xs">© {new Date().getFullYear()} {SITE_CONFIG.publisher.name} • {SITE_CONFIG.publisher.email}</span>
+              </div>
+            </footer>
+
+            {/* Floating WhatsApp */}
+            <a href={getWhatsAppDirectLink()} target="_blank" className="fixed bottom-20 md:bottom-6 right-4 z-40 inline-flex items-center gap-2 px-4 py-3 rounded-full bg-[#16A34A] text-white font-semibold text-sm shadow-xl">
+              <Icon name="MessageCircle" className="w-5 h-5" />
+              <span className="hidden sm:inline">Tanya Admin</span>
+            </a>
+
+            {/* Mobile Sticky Purchase Bar */}
+            <div className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white border-t border-slate-200 px-4 py-3 flex items-center justify-between gap-3">
+              <div>
+                <p className="text-[11px] font-bold text-[#2563EB] uppercase">Mulai dari</p>
+                <p className="font-heading text-lg font-extrabold text-[#172554]">Rp49.000</p>
+              </div>
+              <a href="#harga-paket" className="flex-1 text-center py-2.5 px-4 rounded-xl bg-[#2563EB] text-white font-bold text-sm">Pilih Paket Sekarang</a>
+            </div>
+          </div>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    </script>
+  </body>
+</html>
